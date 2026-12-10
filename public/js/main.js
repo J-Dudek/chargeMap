@@ -151,7 +151,12 @@ async function init() {
   const map = L.map('map', { zoomControl: false, maxZoom: cfg.tiles.maxZoom }).setView([start.lat, start.lon], start.zoom);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   addBaseLayer(map, cfg.tiles); // sans attendre : les bornes s'affichent pendant que le fond arrive
-  const cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 45, disableClusteringAtZoom: 15 });
+  const cluster = L.markerClusterGroup({
+    showCoverageOnHover: false,
+    maxClusterRadius: 45,
+    disableClusteringAtZoom: 15,
+    clusterLabel: (c) => `${c.getChildCount()} bornes`, // nom lu par les lecteurs d'écran
+  });
   map.addLayer(cluster);
   let refMarker = null;
   const zoomHint = $('#zoomHint');

@@ -3,7 +3,7 @@
  * Réseau d'abord : en ligne on sert toujours la dernière version, le cache n'est qu'un secours.
  * Les bornes, les recherches et le fond de carte ne sont jamais mis en cache.
  */
-const CACHE = 'recharge-map-v2';
+const CACHE = 'recharge-map-v3';
 
 // L'essentiel de l'interface, mis en cache dès l'installation
 const SHELL = [
@@ -23,8 +23,7 @@ const SHELL = [
   'fonts/space-grotesk-latin.woff2',
   'vendor/leaflet/leaflet.css',
   'vendor/leaflet/leaflet.js',
-  'vendor/markercluster/MarkerCluster.css',
-  'vendor/markercluster/leaflet.markercluster.js',
+  'vendor/markercluster/leaflet.markercluster-global.js',
 ];
 
 self.addEventListener('install', (event) => {
